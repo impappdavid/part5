@@ -54,6 +54,28 @@ const ErrorNotification = ({ errorMessage }) => {
     )
 }
 
+const handleLike = async (blog) => {
+  const updatedBlog = {
+    ...blog,
+    likes: blog.likes + 1,
+    user: blog.id || blog.user 
+  }
+
+  try {
+    const returnedBlog = await blogService.update(blog.id, updatedBlog)
+
+    const newBlogList = blogs.map(b => b.id !== blog.id ? b : returnedBlog)
+
+
+    setBlogs(newBlogList)
+  } catch (error) {
+    setErrorMessage('Failed to update likes', error.message)
+    setTimeout(() => {
+      setErrorMessage(null)
+    }, 5000)
+  }
+}
+
   
 
   const showBlogs = () => {
@@ -74,7 +96,11 @@ const ErrorNotification = ({ errorMessage }) => {
       <CreateBlogForm user={user} setBlogs={setBlogs} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage} blogs={blogs} noteFormRef={noteFormRef}/>
         </Togglable>
         {blogs.map(blog =>
-          <Blog key={blog.id} blog={blog} />
+          <Blog 
+            key={blog.id} 
+            blog={blog} 
+            handleLike={handleLike} 
+  />
         )}
       </>
     )
