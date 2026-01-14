@@ -66,8 +66,9 @@ const handleLike = async (blog) => {
 
     const newBlogList = blogs.map(b => b.id !== blog.id ? b : returnedBlog)
 
+    const sortedBlogs = newBlogList.sort((a, b) => b.likes - a.likes)
 
-    setBlogs(newBlogList)
+    setBlogs(sortedBlogs)
   } catch (error) {
     setErrorMessage('Failed to update likes', error.message)
     setTimeout(() => {
