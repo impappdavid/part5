@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const Blog = ({ blog, handleLike }) => {
+const Blog = ({ blog, handleLike, handleRemove }) => {
   const [visible, setVisible] = useState(false)
 
   const blogStyle = {
@@ -34,6 +34,12 @@ const Blog = ({ blog, handleLike }) => {
           </p>
           <p>{blog.author}</p>
           
+            <button 
+              style={{ backgroundColor: 'lightblue' }} 
+              onClick={() => handleRemove(blog)}
+            >
+              remove
+            </button>
           
         </div>
       )}

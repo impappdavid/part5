@@ -77,6 +77,24 @@ const handleLike = async (blog) => {
   }
 }
 
+const handleRemove = async (blog) => {
+  if (window.confirm(`Remove blog ${blog.title} by ${blog.author}?`)) {
+    try {
+      await blogService.remove(blog.id)
+
+      setBlogs(blogs.filter(b => b.id !== blog.id))
+      
+      setSuccessMessage(`Deleted blog: ${blog.title}`)
+      setTimeout(() => setSuccessMessage(null), 5000)
+      
+    } catch (exception) {
+      const errorMsg = exception.response?.data?.error || 'Failed to delete the blog'
+      setErrorMessage(errorMsg)
+      setTimeout(() => setErrorMessage(null), 5000)
+    }
+  }
+}
+
   
 
   const showBlogs = () => {
@@ -101,6 +119,7 @@ const handleLike = async (blog) => {
             key={blog.id} 
             blog={blog} 
             handleLike={handleLike} 
+            handleRemove={handleRemove}
   />
         )}
       </>
