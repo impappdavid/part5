@@ -1,15 +1,18 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Blog from './components/Blog'
 import blogService from './services/blogs'
 import './index.css'
 import LoginForm from './components/loginForm'
 import CreateBlogForm from './components/createBlogForm'
+import Togglable from './components/Togglable'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
   const [errorMessage, setErrorMessage] = useState(null)
   const [successMessage, setSuccessMessage] = useState(null)
   const [user, setUser] = useState(null)
+
+  const noteFormRef = useRef()
   
 
   useEffect(()  =>  {
@@ -67,7 +70,9 @@ const ErrorNotification = ({ errorMessage }) => {
       <p>{user.name} logged in</p>
       <button onClick={handleLogout}>logout</button>
       </div>
-      <CreateBlogForm user={user} setBlogs={setBlogs} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage} blogs={blogs}/>
+      <Togglable buttonLabel="create new blog" ref={noteFormRef}>
+      <CreateBlogForm user={user} setBlogs={setBlogs} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage} blogs={blogs} noteFormRef={noteFormRef}/>
+        </Togglable>
         {blogs.map(blog =>
           <Blog key={blog.id} blog={blog} />
         )}

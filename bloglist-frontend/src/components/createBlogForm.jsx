@@ -1,10 +1,13 @@
-import { useState } from 'react'
+import { useState  } from 'react'
 import blogService from '../services/blogs'
 
-const CreateBlogForm = ({ user, setBlogs, setSuccessMessage, setErrorMessage, blogs }) => {
+
+const CreateBlogForm = ({ user, setBlogs, setSuccessMessage, setErrorMessage, blogs, noteFormRef }) => {
     const [title, setTitle] = useState('')
       const [author, setAuthor] = useState('')
       const [url, setUrl] = useState('')
+
+      
   
 const handleCreateBlog = async event => {
     
@@ -12,6 +15,7 @@ const handleCreateBlog = async event => {
     
     try {
       if(user){
+      noteFormRef.current.toggleVisibility()
       const returnedBlog = await blogService.create({ title, author, url })
       blogService.setToken(user.token)
       setTitle('')
@@ -26,6 +30,7 @@ const handleCreateBlog = async event => {
       setErrorMessage('wrong credentials')
       setTimeout(() => {
         setErrorMessage(null)
+        setSuccessMessage(null)
       }, 5000)
     }
   }
