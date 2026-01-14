@@ -2,11 +2,12 @@ import { useState, useEffect } from 'react'
 import Blog from './components/Blog'
 import blogService from './services/blogs'
 import loginService from './services/login'
+import './index.css'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
-  const [showAll, setShowAll] = useState(true)
   const [errorMessage, setErrorMessage] = useState(null)
+  const [successMessage, setSuccessMessage] = useState(null)
   const [username, setUsername] = useState('') 
   const [password, setPassword] = useState('') 
   const [user, setUser] = useState(null)
@@ -31,6 +32,28 @@ const App = () => {
     }
   }, [])
 
+  const SuccessNotification = ({ message }) => {
+    if (message === null) {
+        return null
+    }
+    return (
+        <div className="success">
+            {message}
+        </div>
+    )
+}
+
+const ErrorNotification = ({ errorMessage }) => {
+    if (errorMessage === null) {
+        return null
+    }
+    return (
+        <div className="error">
+            {errorMessage}
+        </div>
+    )
+}
+
   const handleLogin = async event => {
     event.preventDefault()
     
@@ -46,7 +69,7 @@ const App = () => {
       setUsername('')
       setPassword('')
     } catch {
-      setErrorMessage('wrong credentials')
+      setErrorMessage('wrong username or password')
       setTimeout(() => {
         setErrorMessage(null)
       }, 5000)
@@ -64,6 +87,7 @@ const App = () => {
       setAuthor('')
       setUrl('')
       setBlogs(blogs.concat(returnedBlog))
+      setSuccessMessage(`a new blog ${title} by ${author}`)
       }
       
       
@@ -169,6 +193,8 @@ const App = () => {
 
   return (
     <div>
+      {errorMessage && <ErrorNotification errorMessage={errorMessage} />}
+      {successMessage && <SuccessNotification message={successMessage} />}
       {!user && loginForm()}
       {user && (
       <div>
