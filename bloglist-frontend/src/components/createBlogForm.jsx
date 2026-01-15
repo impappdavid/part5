@@ -1,39 +1,27 @@
 import { useState  } from 'react'
-import blogService from '../services/blogs'
 
 
 
-const CreateBlogForm = ({ user, setBlogs, setSuccessMessage, setErrorMessage, blogs, noteFormRef }) => {
+const CreateBlogForm = ({ createBlog }) => {
     const [title, setTitle] = useState('')
       const [author, setAuthor] = useState('')
       const [url, setUrl] = useState('')
 
       
   
-const handleCreateBlog = async event => {
-    
+const handleCreateBlog = (event) => {
     event.preventDefault()
     
-    try {
-      if(user){
-      noteFormRef.current.toggleVisibility()
-      const returnedBlog = await blogService.create({ title, author, url })
-      blogService.setToken(user.token)
-      setTitle('')
-      setAuthor('')
-      setUrl('')
-      setBlogs(blogs.concat(returnedBlog))
-      setSuccessMessage(`a new blog ${title} by ${author}`)
-      }
-      
-      
-    } catch {
-      setErrorMessage('wrong credentials')
-      setTimeout(() => {
-        setErrorMessage(null)
-        setSuccessMessage(null)
-      }, 5000)
-    }
+    // Calls the function passed from App
+    createBlog({
+      title: title,
+      author: author,
+      url: url
+    })
+
+    setTitle('')
+    setAuthor('')
+    setUrl('')
   }
   
 
@@ -47,6 +35,7 @@ return(
           <input
             type="text"
             value={title}
+            placeholder='write title here'
             onChange={({ target }) => setTitle(target.value)}
           />
         </label>
@@ -57,6 +46,7 @@ return(
           <input
             type="text"
             value={author}
+            placeholder='write author here'
             onChange={({ target }) => setAuthor(target.value)}
           />
         </label>
@@ -67,6 +57,7 @@ return(
           <input
             type="text"
             value={url}
+            placeholder='write url here'
             onChange={({ target }) => setUrl(target.value)}
           />
         </label>

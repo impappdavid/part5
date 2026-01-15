@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import Blog from './Blog'
+import CreateBlogForm from './createBlogForm'
 import { test, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event'
 
@@ -70,4 +71,30 @@ test('clicking the like button twice calls event handler twice', async () => {
   await user.click(likeButton)
 
   expect(mockHandler.mock.calls).toHaveLength(2)
+})
+
+test('<CreateBlogForm /> updates parent state and calls onSubmit', async () => {
+  const createBlog = vi.fn()
+  const user = userEvent.setup()
+
+  render(<CreateBlogForm createBlog={createBlog} />)
+
+  const titleInput = screen.getByPlaceholderText('write title here')
+  const authorInput = screen.getByPlaceholderText('write author here')
+  const urlInput = screen.getByPlaceholderText('write url here')
+  const sendButton = screen.getByText('create')
+
+  await user.type(titleInput, 'testing title...')
+  await user.type(authorInput, 'testing author...')
+  await user.type(urlInput, 'testing url...')
+  
+  await user.click(sendButton)
+
+  expect(createBlog.mock.calls).toHaveLength(1)
+  
+  const submittedData = createBlog.mock.calls[0][0]
+  
+  expect(submittedData.title).toBe('testing title...')
+  expect(submittedData.author).toBe('testing author...')
+  expect(submittedData.url).toBe('testing url...')
 })

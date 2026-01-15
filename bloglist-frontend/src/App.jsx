@@ -54,6 +54,20 @@ const ErrorNotification = ({ errorMessage }) => {
     )
 }
 
+const addBlog = async (blogObject) => {
+  try {
+    const returnedBlog = await blogService.create(blogObject)
+    setBlogs(blogs.concat(returnedBlog))
+    setSuccessMessage(`a new blog ${blogObject.title} by ${blogObject.author}`)
+  } catch (error) {
+    setTimeout(() => {
+      setErrorMessage('wrong credentials', error.message)
+        setErrorMessage(null)
+        setSuccessMessage(null)
+      }, 5000)
+  }
+}
+
 const handleLike = async (blog) => {
   const updatedBlog = {
     ...blog,
@@ -112,7 +126,7 @@ const handleRemove = async (blog) => {
       <button onClick={handleLogout}>logout</button>
       </div>
       <Togglable buttonLabel="create new blog" ref={noteFormRef}>
-      <CreateBlogForm user={user} setBlogs={setBlogs} setSuccessMessage={setSuccessMessage} setErrorMessage={setErrorMessage} blogs={blogs} noteFormRef={noteFormRef}/>
+      <CreateBlogForm createBlog={addBlog} />
         </Togglable>
         {blogs.map(blog =>
           <Blog 
