@@ -23,7 +23,7 @@ const Blog = ({ blog, handleLike, handleRemove , user}) => {
           <button onClick={toggleVisibility}>view</button>
         </div>
       ) : (
-        <div>
+        <div className='blog-details'>
           <p>
             {blog.title} <button onClick={toggleVisibility}>hide</button>
           </p>
