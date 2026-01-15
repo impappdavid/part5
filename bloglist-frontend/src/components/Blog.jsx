@@ -30,7 +30,7 @@ const Blog = ({ blog, handleLike, handleRemove , user}) => {
           <p>{blog.url}</p>
           <p>
             likes {blog.likes} 
-            <button onClick={() => handleLike(blog)}>like</button>
+            <button onClick={() => handleLike(blog)} className='likeButton'>like</button>
           </p>
           <p>{blog.author}</p>
           

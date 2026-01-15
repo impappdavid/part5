@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import Blog from './Blog'
-import { test, expect } from 'vitest';
+import { test, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event'
 
 test('renders content', () => {
@@ -46,4 +46,28 @@ test('renders all content and its visible', async () => {
 
   expect(screen.getByText('https://test.com')).toBeDefined()
   expect(screen.getByText('likes 10', { exact: false })).toBeDefined()
+})
+
+test('clicking the like button twice calls event handler twice', async () => {
+  const blog = {
+    title: 'Testing user interactions',
+    author: 'Full Stack Developer',
+    url: 'https://test.com',
+    likes: 10,
+    user: { name: 'Admin' }
+  }
+  
+  const mockHandler = vi.fn()
+  const user = userEvent.setup()
+
+  render(<Blog blog={blog} handleLike={mockHandler} />)
+
+  const viewButton = screen.getByText('view')
+  await user.click(viewButton)
+
+  const likeButton = screen.getByText('like') 
+  await user.click(likeButton)
+  await user.click(likeButton)
+
+  expect(mockHandler.mock.calls).toHaveLength(2)
 })
