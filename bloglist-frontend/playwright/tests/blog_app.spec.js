@@ -46,7 +46,6 @@ describe('Blog app', () => {
 
   describe('When logged in', () => {
     beforeEach(async ({ page }) => {
-      await page.getByRole('button', { name: 'login' }).click()
       await page.getByLabel('username').fill('testuser')
       await page.getByLabel('password').fill('password123')
       await page.getByRole('button', { name: 'login' }).click()
@@ -55,18 +54,30 @@ describe('Blog app', () => {
 
     test('a new blog can be created', async ({ page }) => {
       await page.getByRole('button', { name: 'create new blog' }).click()
-
       await page.getByLabel('title').fill('testing playwright')
       await page.getByLabel('author').fill('test')
       await page.getByLabel('url').fill('https://www.google.com')
-
       await page.getByRole('button', { name: 'create' }).click()
-      const successDiv = page.locator('.success')
-      await expect(successDiv).toContainText('a new blog')
 
-      const blogDivs = page.locator('.blog')
+      await expect(page.locator('.success')).toContainText('a new blog')
+      await expect(page.locator('.blog')).toHaveCount(1)
+    })
 
-      await expect(blogDivs).toHaveCount(1)
+    test('a blog can be liked', async ({ page }) => {
+
+      await page.getByRole('button', { name: 'create new blog' }).click()
+      await page.getByLabel('title').fill('testing playwright')
+      await page.getByLabel('author').fill('test')
+      await page.getByLabel('url').fill('https://www.google.com')
+      await page.getByRole('button', { name: 'create' }).click()
+
+      const blog = page.locator('.blog').filter({ hasText: 'testing playwright' })
+
+      await blog.getByRole('button', { name: 'show' }).click()
+
+      await blog.getByRole('button', { name: 'like' }).click()
+
+      await expect(blog).toContainText(/likes 1/)
     })
   })
 })

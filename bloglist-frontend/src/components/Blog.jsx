@@ -28,7 +28,7 @@ const Blog = ({ blog, handleLike, handleRemove , user}) => {
             {blog.title} <button onClick={toggleVisibility}>hide</button>
           </p>
           <p>{blog.url}</p>
-          <p>
+          <p className='likes'>
             likes {blog.likes} 
             <button onClick={() => handleLike(blog)} className='likeButton'>like</button>
           </p>
