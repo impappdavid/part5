@@ -79,5 +79,26 @@ describe('Blog app', () => {
 
       await expect(blog).toContainText(/likes 1/)
     })
+
+    test('a blog can be deleted by the user who created', async ({ page }) => {
+
+      await page.getByRole('button', { name: 'create new blog' }).click()
+      await page.getByLabel('title').fill('testing playwright')
+      await page.getByLabel('author').fill('test')
+      await page.getByLabel('url').fill('https://www.google.com')
+      await page.getByRole('button', { name: 'create' }).click()
+
+      const blog = page.locator('.blog').filter({ hasText: 'testing playwright' })
+
+      await blog.getByRole('button', { name: 'show' }).click()
+
+      page.on('dialog', async dialog => {
+        await dialog.accept()
+      })
+
+      await blog.getByRole('button', { name: 'remove' }).click()
+
+      await expect(blog).not.toBeVisible()
+    })
   })
 })
