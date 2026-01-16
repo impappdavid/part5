@@ -100,5 +100,20 @@ describe('Blog app', () => {
 
       await expect(blog).not.toBeVisible()
     })
+
+    test('a blog remove button is visible to its creator', async ({ page }) => {
+
+      await page.getByRole('button', { name: 'create new blog' }).click()
+      await page.getByLabel('title').fill('testing playwright')
+      await page.getByLabel('author').fill('test')
+      await page.getByLabel('url').fill('https://www.google.com')
+      await page.getByRole('button', { name: 'create' }).click()
+
+      const blog = page.locator('.blog').filter({ hasText: 'testing playwright' })
+
+      await blog.getByRole('button', { name: 'show' }).click()
+
+      await expect(blog.getByRole('button', { name: 'remove' })).toBeVisible()
+    })
   })
 })
