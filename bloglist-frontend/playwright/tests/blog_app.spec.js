@@ -115,5 +115,37 @@ describe('Blog app', () => {
 
       await expect(blog.getByRole('button', { name: 'remove' })).toBeVisible()
     })
+
+    test('blogs are ordered according to likes', async ({ page }) => {
+      const blogTitles = ['First blog', 'Second blog', 'Third blog']
+      for (const title of blogTitles) {
+        await page.getByRole('button', { name: 'create new blog' }).click()
+        await page.getByLabel('title').fill(title)
+        await page.getByLabel('author').fill('Test Author')
+        await page.getByLabel('url').fill('http://test.com')
+        await page.getByRole('button', { name: 'create' }).click()
+        await page.locator('.success').waitFor({ state: 'hidden' })
+      }
+
+      const secondBlog = page.locator('.blog').filter({ hasText: 'Second blog' })
+      await secondBlog.getByRole('button', { name: 'show' }).click()
+      const likeButton = secondBlog.getByRole('button', { name: 'like' })
+
+      await likeButton.click()
+      await secondBlog.getByText('likes 1').waitFor()
+      await likeButton.click()
+      await secondBlog.getByText('likes 2').waitFor()
+
+      const thirdBlog = page.locator('.blog').filter({ hasText: 'Third blog' })
+      await thirdBlog.getByRole('button', { name: 'show' }).click()
+      await thirdBlog.getByRole('button', { name: 'like' }).click()
+      await thirdBlog.getByText('likes 1').waitFor()
+
+      const allBlogs = page.locator('.blog')
+
+      await expect(allBlogs.nth(0)).toContainText('Second blog')
+      await expect(allBlogs.nth(1)).toContainText('Third blog')
+      await expect(allBlogs.nth(2)).toContainText('First blog')
+    })
   })
 })
